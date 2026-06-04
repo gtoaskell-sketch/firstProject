@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Korean Food Guide | Foreign Students</title>
+    <meta name="description"
+        content="A comprehensive guide to Korean food and restaurants for foreign students in Korea.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-bowl-food"></i> K-FoodGuide
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#restaurants">Restaurants</a></li>
+                <li><a href="#menu-guide">Menu Guide</a></li>
+                <li><a href="#translator">Translator</a></li>
+                <li><a href="#map">Map</a></li>
+            </ul>
+            <div class="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content fade-in">
+            <h1>Korean Food Guide<br><span>for Foreign Students</span></h1>
+            <p>Discover the best local restaurants, understand traditional menus, and immerse yourself in the vibrant
+                food culture of Korea.</p>
+            <a href="#restaurants" class="btn-primary">Explore Now <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+        </div>
+    </header>
+
+    <!-- Restaurants Section -->
+    <section id="restaurants" class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Explore Restaurants</h2>
+                <p>Find the perfect spot for your next meal</p>
+            </div>
+
+            <div class="filters fade-in">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="bbq">K-BBQ</button>
+                <button class="filter-btn" data-filter="street">Street Food</button>
+                <button class="filter-btn" data-filter="stew">Soups & Stews</button>
+            </div>
+
+            <div class="restaurant-grid" id="restaurant-grid">
+                <!-- Restaurant cards will be dynamically injected here by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Guide Section -->
+    <section id="menu-guide" class="section bg-darker">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Korean Menu Translation</h2>
+                <p>Learn to read the most common dishes</p>
+            </div>
+
+            <div class="menu-grid">
+                <div class="menu-card fade-in">
+                    <div class="menu-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                    <h3>김치찌개</h3>
+                    <p class="english-name">Kimchi Stew</p>
+                    <p class="desc">A spicy, savory stew made with ripe kimchi, pork, and tofu. A staple in Korean
+                        dining.</p>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>비빔밥</h3>
+                    <p class="english-name">Bibimbap</p>
+                    <p class="desc">Mixed rice with meat and assorted vegetables, topped with spicy gochujang sauce.</p>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-icon"><i class="fa-solid fa-bacon"></i></div>
+                    <h3>삼겹살</h3>
+                    <p class="english-name">Pork Belly BBQ</p>
+                    <p class="desc">Thick, fatty slices of pork belly grilled at your table. Often eaten wrapped in
+                        lettuce.</p>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-icon"><i class="fa-solid fa-bowl-rice"></i></div>
+                    <h3>불고기</h3>
+                    <p class="english-name">Bulgogi</p>
+                    <p class="desc">Marinated slices of beef grilled to sweet and savory perfection.</p>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-icon"><i class="fa-solid fa-plate-wheat"></i></div>
+                    <h3>떡볶이</h3>
+                    <p class="english-name">Tteokbokki</p>
+                    <p class="desc">Chewy rice cakes cooked in a sweet and very spicy red chili paste.</p>
+                </div>
+                <div class="menu-card fade-in">
+                    <div class="menu-icon"><i class="fa-solid fa-bowl-food"></i></div>
+                    <h3>냉면</h3>
+                    <p class="english-name">Naengmyeon</p>
+                    <p class="desc">Cold handmade noodles served in a tangy iced broth, perfect for summer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Translator Section -->
+    <section id="translator" class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Menu Translator</h2>
+                <p>Upload a photo of a Korean menu to translate it</p>
+            </div>
+
+            <div class="upload-wrapper fade-in">
+                <!-- Блок ввода API ключа удален -->
+
+                <div class="upload-area" id="upload-area">
+                    <input type="file" id="menu-upload" accept="image/*" hidden>
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                    <h3>Click to upload menu image</h3>
+                    <p>PNG, JPG up to 5MB</p>
+                </div>
+
+                <div class="preview-area hidden" id="preview-area">
+                    <img id="image-preview" src="" alt="Menu preview">
+                    <button class="btn-primary" id="translate-btn">Translate Menu <i
+                            class="fa-solid fa-language"></i></button>
+                </div>
+
+                <div class="translation-result hidden" id="translation-result">
+                    <!-- Results will be injected here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section id="map" class="section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>Popular Food Districts</h2>
+                <p>Navigate your way to the best food hubs in Seoul</p>
+                <!-- ПОДСКАЗКА: Для работы карты нужен Client ID от Naver Cloud -->
+                <p style="font-size: 0.8rem; color: #ef4444; margin-top: 0.5rem;" id="naver-warning">
+                    ⚠️ Map needs Naver Client ID to display correctly.
+                </p>
+            </div>
+            <div class="map-container fade-in">
+                <div id="naverMap" style="width:100%; height:450px; background-color: var(--bg-darker); display:flex; align-items:center; justify-content:center; color: var(--text-muted);">
+                    Loading Naver Map...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3><i class="fa-solid fa-bowl-food"></i> K-FoodGuide</h3>
+                <p>Making Korean cuisine accessible and enjoyable for foreign students everywhere.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#restaurants">Restaurants</a></li>
+                    <li><a href="#menu-guide">Menu Guide</a></li>
+                    <li><a href="#translator">Translator</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 K-FoodGuide. Designed for Students.</p>
+        </div>
+    </footer>
+
+    <!-- ПОДСКАЗКА: ВСТАВЬТЕ ВАШ NAVER CLIENT ID ЗДЕСЬ (вместо YOUR_NAVER_CLIENT_ID) -->
+    <script type="text/javascript" src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpClientId=mz0j84src8"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
